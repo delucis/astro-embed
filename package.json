@@ -22,7 +22,7 @@
     "@typescript-eslint/parser": "^8.74.0",
     "astro": "^7.4.4",
     "astro-component-tester": "^0.8.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.14.0",

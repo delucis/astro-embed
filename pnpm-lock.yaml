@@ -42,7 +42,7 @@ importers:
         specifier: ^0.8.0
         version: 0.8.0(astro@7.4.4(@types/node@26.6.11)(esbuild@0.28.1)(yaml@2.9.1))
       eslint:
-        specifier: ^10.15.0
+        specifier: ^10.16.0
         version: 10.16.0(supports-color@7.2.0)
       eslint-config-prettier:
         specifier: ^10.1.9
