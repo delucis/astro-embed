@@ -31,6 +31,6 @@
   },
   "homepage": "https://astro-embed.netlify.app/components/youtube/",
   "dependencies": {
-    "lite-youtube-embed": "^0.3.4"
+    "lite-youtube-embed": "^0.4.0"
   }
 }
