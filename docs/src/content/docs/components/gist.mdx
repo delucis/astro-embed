@@ -60,6 +60,31 @@ For example, this is the same Gist as above, but only showing the `README.md` fi
 	file="README.md"
 />
 
+## Using a custom `fetch`
+
+**Type:** `typeof fetch`
+
+By default, the `<Gist>` component uses the global `fetch()` function to load data.
+You can pass your own `fetch`-compatible function to the `fetch` prop to customise how these requests are made, for example to route them through a proxy, add retries or logging, or apply your own restrictions on which hosts can be requested.
+
+```astro
+---
+import { Gist } from 'astro-embed';
+
+const loggingFetch: typeof fetch = (input, init) => {
+	console.log('Fetching', input);
+	return fetch(input, init);
+};
+---
+
+<Gist
+	id="https://gist.github.com/delucis/da6f3d6e4bd7ee58f62d8b5a87a3b9c0"
+	fetch={loggingFetch}
+/>
+```
+
+Responses are cached by URL for the duration of the build or server process, regardless of which `fetch` function made the request.
+
 ## Standalone installation
 
 If you only need the `<Gist>` component, you can install the package directly instead of the main `astro-embed` package:

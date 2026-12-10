@@ -9,6 +9,11 @@ import Avatar from './avatar.astro';
 type Props = {
 	id?: string;
 	post?: string | Post | AppBskyFeedDefs.PostView;
+	/**
+	 * Custom `fetch` implementation to use for requests made while rendering this
+	 * component. Defaults to the global `fetch`.
+	 */
+	fetch?: typeof globalThis.fetch;
 };
 
 const postRef = Astro.props.id ?? Astro.props.post;
@@ -17,7 +22,7 @@ if (!postRef) {
 	return new Response('');
 }
 
-const post = await resolvePost(postRef)!;
+const post = await resolvePost(postRef, { fetch: Astro.props.fetch })!;
 
 if (!post) {
 	return new Response('');

@@ -1,3 +1,4 @@
+import type { SafeGetOptions } from '@astro-community/astro-embed-utils';
 import { safeGetDOM } from './dom';
 
 /** Helper to filter out insecure or non-absolute URLs. */
@@ -7,9 +8,13 @@ const urlOrNull = (url: string | null | undefined) =>
 /**
  * Loads and parses an HTML page to return Open Graph metadata.
  * @param pageUrl URL to parse
+ * @param options Options, e.g. a custom `fetch` implementation
  */
-export async function parseOpenGraph(pageUrl: string) {
-	const html = await safeGetDOM(pageUrl);
+export async function parseOpenGraph(
+	pageUrl: string,
+	options?: SafeGetOptions
+) {
+	const html = await safeGetDOM(pageUrl, options);
 	if (!html) return;
 
 	const getMetaProperty = (property: string) =>

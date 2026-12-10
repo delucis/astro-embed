@@ -203,6 +203,31 @@ A quoted Mastodon post.
 
 Includes the following sub-parts: `::part(quote-header)`, `::part(quote-avatar)`, `::part(quote-display-name)`, `::part(quote-username)`, `::part(quote-content)`, and `::part(subquote)`.
 
+## Using a custom `fetch`
+
+**Type:** `typeof fetch`
+
+By default, the `<MastodonPost>` component uses the global `fetch()` function to load data.
+You can pass your own `fetch`-compatible function to the `fetch` prop to customise how these requests are made, for example to route them through a proxy, add retries or logging, or apply your own restrictions on which hosts can be requested.
+
+```astro
+---
+import { MastodonPost } from 'astro-embed';
+
+const loggingFetch: typeof fetch = (input, init) => {
+	console.log('Fetching', input);
+	return fetch(input, init);
+};
+---
+
+<MastodonPost
+	id="https://m.webtoo.ls/@astro/109428544592936549"
+	fetch={loggingFetch}
+/>
+```
+
+Responses are cached by URL for the duration of the build or server process, regardless of which `fetch` function made the request.
+
 ## Standalone installation
 
 If you only need the `<MastodonPost>` component, you can install the package directly instead of the main `astro-embed` package:
