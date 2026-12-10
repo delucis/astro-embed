@@ -1,4 +1,5 @@
 ---
+import type { FetchFn } from '@astro-community/astro-embed-utils';
 import Attachments from './Attachments.astro';
 import PostFooter from './PostFooter.astro';
 import PostHeader from './PostHeader.astro';
@@ -8,10 +9,15 @@ import styleUrl from './GlobalStyles.css?url';
 
 export interface Props {
 	id: string;
+	/**
+	 * Custom `fetch` implementation to use for requests made while rendering this
+	 * component. Defaults to the global `fetch`.
+	 */
+	fetch?: FetchFn;
 }
-const { id } = Astro.props;
+const { id, fetch } = Astro.props;
 
-const post = await fetchMastodonPost(id);
+const post = await fetchMastodonPost(id, { fetch });
 ---
 
 {
@@ -28,7 +34,9 @@ const post = await fetchMastodonPost(id);
 						set:html={replaceEmojis(post.content, post.emojis)}
 					/>
 					<Attachments {post} />
-					{post.quote && <QuotedPost parent={post} quote={post.quote} />}
+					{post.quote && (
+						<QuotedPost parent={post} quote={post.quote} {fetch} />
+					)}
 					<PostFooter {post} />
 				</blockquote>
 			</template>

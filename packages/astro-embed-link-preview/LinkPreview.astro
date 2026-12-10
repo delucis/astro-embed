@@ -1,4 +1,5 @@
 ---
+import type { FetchFn } from '@astro-community/astro-embed-utils';
 import { parseOpenGraph } from './lib';
 
 export interface Props {
@@ -6,11 +7,16 @@ export interface Props {
 	id: string;
 	/** Hide any image or video even if set in the OpenGraph data. */
 	hideMedia?: boolean;
+	/**
+	 * Custom `fetch` implementation to use for requests made while rendering this
+	 * component. Defaults to the global `fetch`.
+	 */
+	fetch?: FetchFn;
 }
 
-const { id, hideMedia = false } = Astro.props;
+const { id, hideMedia = false, fetch } = Astro.props;
 
-const meta = await parseOpenGraph(id);
+const meta = await parseOpenGraph(id, { fetch });
 const domain = meta?.url ? new URL(meta.url).hostname.replace('www.', '') : '';
 ---
 

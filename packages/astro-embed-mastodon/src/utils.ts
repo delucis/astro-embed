@@ -1,4 +1,7 @@
-import { safeGet } from '@astro-community/astro-embed-utils';
+import {
+	safeGet,
+	type SafeGetOptions,
+} from '@astro-community/astro-embed-utils';
 import type { MastodonCustomEmoji, MastodonStatus } from './types';
 
 /**
@@ -38,11 +41,12 @@ function extractID(url: string) {
 	return match?.[0];
 }
 
-export async function fetchMastodonPost(url: string) {
+export async function fetchMastodonPost(url: string, options?: SafeGetOptions) {
 	const id = extractID(url);
 	if (!id) throw new Error('Invalid Mastodon post URL: ' + url);
 	const data = (await safeGet(
-		`${new URL(url).origin}/api/v1/statuses/${id}`
+		`${new URL(url).origin}/api/v1/statuses/${id}`,
+		options
 	)) as MastodonStatus | undefined;
 	return data ? { ...data, dir: getLocaleDir(data.language) } : undefined;
 }

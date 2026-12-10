@@ -1,5 +1,5 @@
 ---
-import { safeGet } from '@astro-community/astro-embed-utils';
+import { safeGet, type FetchFn } from '@astro-community/astro-embed-utils';
 import styles from './Gist.css?raw';
 
 export interface Props {
@@ -11,9 +11,14 @@ export interface Props {
 	 * Optional file name to fetch, case sensitive
 	 */
 	file?: string;
+	/**
+	 * Custom `fetch` implementation to use for requests made while rendering this
+	 * component. Defaults to the global `fetch`.
+	 */
+	fetch?: FetchFn;
 }
 
-const { id, file } = Astro.props;
+const { id, file, fetch } = Astro.props;
 
 const url = new URL(id);
 url.pathname += '.json';
@@ -22,7 +27,7 @@ if (file) {
 }
 
 async function fetchGist(gistUrl: string) {
-	return (await safeGet(gistUrl)) as
+	return (await safeGet(gistUrl, { fetch })) as
 		| undefined
 		| {
 				description: string;

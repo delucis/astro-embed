@@ -119,6 +119,28 @@ The `<LinkPreview>` component supports the following API for controlling its sty
 - `.link-preview--no-media`: Class applied to the card when it includes no image or video.
 - `.link-preview--no-metadata`: Class applied when metadata scraping failed, or no valid title was found. In this case the only contents of the card is the original URL link.
 
+## Using a custom `fetch`
+
+**Type:** `typeof fetch`
+
+By default, the `<LinkPreview>` component uses the global `fetch()` function to load data.
+You can pass your own `fetch`-compatible function to the `fetch` prop to customise how these requests are made, for example to route them through a proxy, add retries or logging, or apply your own restrictions on which hosts can be requested.
+
+```astro
+---
+import { LinkPreview } from 'astro-embed';
+
+const loggingFetch: typeof fetch = (input, init) => {
+	console.log('Fetching', input);
+	return fetch(input, init);
+};
+---
+
+<LinkPreview id="https://astro.build/" fetch={loggingFetch} />
+```
+
+Responses are cached by URL for the duration of the build or server process, regardless of which `fetch` function made the request.
+
 ## Standalone installation
 
 If you only need the `<LinkPreview>` component, you can install the package directly instead of the main `astro-embed` package:

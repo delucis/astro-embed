@@ -234,6 +234,28 @@ The container wrapping the link element.
 
 The link element visible when the component is expanded.
 
+## Using a custom `fetch`
+
+**Type:** `typeof fetch`
+
+By default, the `<BaselineStatus>` component uses the global `fetch()` function to load data.
+You can pass your own `fetch`-compatible function to the `fetch` prop to customise how these requests are made, for example to route them through a proxy, add retries or logging, or apply your own restrictions on which hosts can be requested.
+
+```astro
+---
+import { BaselineStatus } from 'astro-embed';
+
+const loggingFetch: typeof fetch = (input, init) => {
+	console.log('Fetching', input);
+	return fetch(input, init);
+};
+---
+
+<BaselineStatus id="anchor-positioning" fetch={loggingFetch} />
+```
+
+Responses are cached by URL for the duration of the build or server process, regardless of which `fetch` function made the request.
+
 ## Standalone installation
 
 If you only need the `<BaselineStatus>` component, you can install the package directly instead of the main `astro-embed` package:
