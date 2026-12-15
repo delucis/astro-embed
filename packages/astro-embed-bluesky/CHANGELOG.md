@@ -1,5 +1,11 @@
 # @astro-community/astro-embed-bluesky
 
+## 0.2.4
+
+### Patch Changes
+
+- [#558](https://github.com/delucis/astro-embed/pull/558) [`537cd5d`](https://github.com/delucis/astro-embed/commit/537cd5d7ece699518d9f003ea4bbd9261761b6df) Thanks [@renovate](https://github.com/apps/renovate)! - Updates `@atcute` ATProto and Bluesky dependencies
+
 ## 0.2.3
 
 ### Patch Changes
