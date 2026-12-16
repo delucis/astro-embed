@@ -1,6 +1,9 @@
 class LRU<K, V> extends Map<K, V> {
-	constructor(private readonly maxSize: number) {
+	private readonly maxSize: number;
+
+	constructor(maxSize: number) {
 		super();
+		this.maxSize = maxSize;
 	}
 
 	override get(key: K): V | undefined {
@@ -21,11 +24,21 @@ class LRU<K, V> extends Map<K, V> {
 	}
 }
 
+/** A `fetch`-compatible function. */
+export type FetchFn = typeof globalThis.fetch;
+
+/** Options accepted by functions created with `makeSafeGetter()`. */
+export interface SafeGetOptions {
+	/** Custom `fetch` implementation to use instead of the global `fetch`. */
+	fetch?: FetchFn | undefined;
+}
+
 const formatError = (...lines: string[]) => lines.join('\n         ');
 
 /**
  * Fetch a URL and parse it as JSON, but catch errors to stop builds erroring.
  * @param url URL to fetch
+ * @param options Options, e.g. a custom `fetch` implementation
  * @returns {Promise<Record<string, any> | undefined>}
  */
 export const safeGet = makeSafeGetter<Record<string, any>>((res) => res.json());
@@ -36,7 +49,10 @@ export function makeSafeGetter<T>(
 	{ cacheSize = 1000 }: { cacheSize?: number } = {}
 ) {
 	const cache = new LRU<string, T>(cacheSize);
-	return async function safeGet(url: string): Promise<T | undefined> {
+	return async function safeGet(
+		url: string,
+		{ fetch = globalThis.fetch }: SafeGetOptions = {}
+	): Promise<T | undefined> {
 		try {
 			const cached = cache.get(url);
 			if (cached) return cached;

@@ -89,18 +89,35 @@ export function viewRecordToEmbed(
 	return undefined;
 }
 
+const BSKY_API = 'https://public.api.bsky.app';
+
 const client = new Client({
-	handler: simpleFetchHandler({ service: 'https://public.api.bsky.app' }),
+	handler: simpleFetchHandler({ service: BSKY_API }),
 });
 
+function getClient(fetch?: typeof globalThis.fetch) {
+	if (!fetch) return client;
+	return new Client({
+		handler: simpleFetchHandler({ service: BSKY_API, fetch }),
+	});
+}
+
+export interface ResolvePostOptions {
+	/** Custom `fetch` implementation to use instead of the global `fetch`. */
+	fetch?: typeof globalThis.fetch | undefined;
+}
+
 export async function resolvePost(
-	postUrl: string | Post | AppBskyFeedDefs.PostView
+	postUrl: string | Post | AppBskyFeedDefs.PostView,
+	{ fetch }: ResolvePostOptions = {}
 ): Promise<Post | undefined> {
 	let atUri: `at://${string}.${string}`;
 
 	if (typeof postUrl === 'object') {
 		return postUrl as Post;
 	}
+
+	const client = getClient(fetch);
 
 	if (postUrl.startsWith('at:')) {
 		atUri = postUrl as `at://${string}.${string}`;

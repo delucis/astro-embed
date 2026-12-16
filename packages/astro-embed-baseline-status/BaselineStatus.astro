@@ -1,5 +1,5 @@
 ---
-import { safeGet } from '@astro-community/astro-embed-utils';
+import { safeGet, type FetchFn } from '@astro-community/astro-embed-utils';
 import BaselineIcon from './BaselineIcon.astro';
 import BrowserSupport from './BrowserSupport.astro';
 import type { Feature, StatusLevel } from './types';
@@ -10,6 +10,11 @@ interface Props {
 	 * e.g. `"anchor-positioning"`
 	 */
 	id: string;
+	/**
+	 * Custom `fetch` implementation to use for requests made while rendering this
+	 * component. Defaults to the global `fetch`.
+	 */
+	fetch?: FetchFn;
 }
 
 const API_ENDPOINT = 'https://api.webstatus.dev/v1/features/';
@@ -65,7 +70,9 @@ function getDescriptionDate(baseline: StatusLevel, date: string): string {
 	return BASELINE_DEFS[baseline].defaultDescription;
 }
 
-const featureData = await safeGet(API_ENDPOINT + Astro.props.id);
+const featureData = await safeGet(API_ENDPOINT + Astro.props.id, {
+	fetch: Astro.props.fetch,
+});
 const feature: Feature = featureData?.baseline
 	? (featureData as Feature)
 	: {

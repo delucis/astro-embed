@@ -1,5 +1,5 @@
 ---
-import { safeGet } from '@astro-community/astro-embed-utils';
+import { safeGet, type FetchFn } from '@astro-community/astro-embed-utils';
 import './Tweet.css';
 
 type TweetTheme = 'light' | 'dark';
@@ -7,9 +7,14 @@ type TweetTheme = 'light' | 'dark';
 export interface Props {
 	id: string;
 	theme?: TweetTheme;
+	/**
+	 * Custom `fetch` implementation to use for requests made while rendering this
+	 * component. Defaults to the global `fetch`.
+	 */
+	fetch?: FetchFn;
 }
 
-const { id, theme = 'light' } = Astro.props;
+const { id, theme = 'light', fetch } = Astro.props;
 
 async function fetchTweet(id: string, theme: TweetTheme | undefined = 'light') {
 	const oembedUrl = new URL('https://publish.twitter.com/oembed');
@@ -18,7 +23,7 @@ async function fetchTweet(id: string, theme: TweetTheme | undefined = 'light') {
 	oembedUrl.searchParams.set('dnt', 'true');
 	oembedUrl.searchParams.set('theme', theme);
 
-	return (await safeGet(oembedUrl.href)) as
+	return (await safeGet(oembedUrl.href, { fetch })) as
 		| { url: string; author_name: string; author_url: string; html: string }
 		| undefined;
 }

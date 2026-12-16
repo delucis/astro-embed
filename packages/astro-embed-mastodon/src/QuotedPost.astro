@@ -1,4 +1,5 @@
 ---
+import type { FetchFn } from '@astro-community/astro-embed-utils';
 import MediaAttachment from './MediaAttachment.astro';
 import PreviewCard from './PreviewCard.astro';
 import type { MastodonStatus } from './types';
@@ -10,16 +11,18 @@ interface Props {
 		| { state: string; quoted_status_id: string | null }
 		| { state: string; quoted_status: MastodonStatus | null };
 	compact?: boolean;
+	fetch?: FetchFn | undefined;
 }
 
-const { parent, quote, compact = false } = Astro.props;
+const { parent, quote, compact = false, fetch } = Astro.props;
 
 let post: MastodonStatus | undefined;
 if ('quoted_status' in quote && quote.quoted_status) {
 	post = quote.quoted_status;
 } else if ('quoted_status_id' in quote && quote.quoted_status_id) {
 	post = await fetchMastodonPost(
-		new URL(quote.quoted_status_id, parent.url).href
+		new URL(quote.quoted_status_id, parent.url).href,
+		{ fetch }
 	);
 }
 ---
@@ -71,7 +74,9 @@ if ('quoted_status' in quote && quote.quoted_status) {
 				{post.media_attachments.map((media) => (
 					<MediaAttachment media={media} />
 				))}
-				{post.quote && <Astro.self parent={post} quote={post.quote} compact />}
+				{post.quote && (
+					<Astro.self parent={post} quote={post.quote} compact {fetch} />
+				)}
 			</blockquote>
 		))
 }

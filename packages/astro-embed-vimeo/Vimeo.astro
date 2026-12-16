@@ -1,5 +1,5 @@
 ---
-import { safeGet } from '@astro-community/astro-embed-utils';
+import { safeGet, type FetchFn } from '@astro-community/astro-embed-utils';
 import urlMatcher from './matcher';
 import './Vimeo.css';
 
@@ -14,6 +14,11 @@ export interface Props extends astroHTML.JSX.HTMLAttributes {
 	params?: string;
 	/** Label for the button that will play the video. Default label: `'Play'` */
 	playlabel?: string;
+	/**
+	 * Custom `fetch` implementation to use for requests made while rendering this
+	 * component. Defaults to the global `fetch`.
+	 */
+	fetch?: FetchFn;
 }
 
 const {
@@ -22,6 +27,7 @@ const {
 	posterQuality = 'default',
 	params = '',
 	playlabel = 'Play',
+	fetch,
 	style,
 	...attrs
 } = Astro.props as Props;
@@ -36,7 +42,9 @@ function extractID(idOrUrl: string) {
 const videoid = extractID(id);
 let posterURL = poster;
 if (!posterURL) {
-	const data = await safeGet(`https://vimeo.com/api/v2/video/${videoid}.json`);
+	const data = await safeGet(`https://vimeo.com/api/v2/video/${videoid}.json`, {
+		fetch,
+	});
 	if (data) {
 		const resolution =
 			{ max: 1280, high: 640, default: 480, low: 120 }[posterQuality] || 480;
