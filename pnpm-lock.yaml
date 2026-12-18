@@ -252,8 +252,8 @@ importers:
         specifier: ^0.6.0
         version: 0.6.0(astro@7.4.4(@types/node@26.6.12)(esbuild@0.28.1)(yaml@2.9.1))
       unist-util-select:
-        specifier: ^5.1.0
-        version: 5.1.0
+        specifier: ^6.0.0
+        version: 6.0.0
 
   packages/astro-embed-link-preview:
     dependencies:
@@ -3156,8 +3156,8 @@ packages:
   unist-util-remove-position@5.0.0:
     resolution: {integrity: sha512-Hp5Kh3wLxv0PHj9m2yZhhLt58KzPtEYKQQ4yxfYFEO7EvHwzyDYnduhHnY1mDxoqr7VUwVuHXk9RXKIiYS1N8Q==}
 
-  unist-util-select@5.1.0:
-    resolution: {integrity: sha512-4A5mfokSHG/rNQ4g7gSbdEs+H586xyd24sdJqF1IWamqrLHvYb+DH48fzxowyOhOfK7YSqX+XlCojAyuuyyT2A==}
+  unist-util-select@6.0.0:
+    resolution: {integrity: sha512-3T4DOcBwTY1PM5E54ELhlDeXoZm3e/enwNQF91zV+jGAISDiXElI972B1WG6A122YoMmKdMyVRDIrHKpyc/p/w==}
 
   unist-util-stringify-position@4.0.0:
     resolution: {integrity: sha512-0ASV06AAoKCDkS2+xw5RXJywruurpbC4JZSm7nr7MOt1ojAzvyyaO+UxZf18j8FCF6kmzCZKcAgN/yu2gm2XgQ==}
@@ -6936,12 +6936,13 @@ snapshots:
       '@types/unist': 3.0.3
       unist-util-visit: 5.1.0
 
-  unist-util-select@5.1.0:
+  unist-util-select@6.0.0:
     dependencies:
       '@types/unist': 3.0.3
       css-selector-parser: 3.0.5
       devlop: 1.1.0
-      nth-check: 2.1.1
+      nth-check: 3.0.1
+      space-separated-tokens: 2.0.2
       zwitch: 2.0.4
 
   unist-util-stringify-position@4.0.0:
