@@ -31,7 +31,7 @@
     "@astro-community/astro-embed-youtube": "^0.5.10",
     "@types/unist": "^3.0.3",
     "astro-auto-import": "^0.6.0",
-    "unist-util-select": "^5.1.0"
+    "unist-util-select": "^6.0.0"
   },
   "peerDependencies": {
     "astro": "^7.2.4"
