@@ -47,6 +47,7 @@ They will match the font styles of your surrounding content. See [“Styling the
 By design, `<Tweet>` is a minimal component and loads zero JavaScript, only rendering some static HTML content.
 However, this HTML is compatible with Twitter’s widget system.
 Loading Twitter’s large bundle of widget JavaScript will convert each `<Tweet>` into an interactive embed.
+This also adds [Community Notes](https://communitynotes.x.com/guide/en/about/introduction), which the static card can’t show because Twitter’s oEmbed API doesn’t include them.
 
 You can do this by including the following `<script>` tag in your Astro layout file:
 
