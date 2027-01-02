@@ -198,20 +198,20 @@ importers:
   packages/astro-embed-bluesky:
     dependencies:
       '@atcute/atproto':
-        specifier: ^5.0.0
-        version: 5.0.0(@atcute/lexicons@3.0.0)
-      '@atcute/bluesky':
         specifier: ^5.0.1
-        version: 5.0.1(@atcute/lexicons@3.0.0)
+        version: 5.0.1(@atcute/lexicons@3.0.2)
+      '@atcute/bluesky':
+        specifier: ^5.0.4
+        version: 5.0.4(@atcute/lexicons@3.0.2)
       '@atcute/bluesky-richtext-segmenter':
-        specifier: ^3.0.2
-        version: 3.0.2
+        specifier: ^3.0.3
+        version: 3.0.3
       '@atcute/client':
         specifier: ^6.0.0
-        version: 6.0.0(@atcute/lexicons@3.0.0)(typescript@6.0.3)
+        version: 6.0.0(@atcute/lexicons@3.0.2)(typescript@6.0.3)
       '@atcute/lexicons':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.0.2
+        version: 3.0.2
 
   packages/astro-embed-gist:
     dependencies:
@@ -447,16 +447,16 @@ packages:
   '@astrojs/yaml2ts@0.2.4':
     resolution: {integrity: sha512-8oddpOae35pJsXPQXhTkM0ypfKPskVsh2bCxRtbf7e+/Epw2nReakFYpLKjZMEr75CsoF203PMnCocpfz0s69A==}
 
-  '@atcute/atproto@5.0.0':
-    resolution: {integrity: sha512-uyn9jb9qRyY2RngXzedkmmlQ7nf86kljVxPffarOoCBKbt2qosoUdDZrhNIjA0BTdlTFcAhD94kiP04bL29ALw==}
+  '@atcute/atproto@5.0.1':
+    resolution: {integrity: sha512-Vmn6qofASb/x/EtrgFa6ZjhNaptKBwUZ5ZnpgvVOfNo2o/UPhYdoPtR6zQP92N4T5GPDCMGGxqqj/o+MasjZIQ==}
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
-  '@atcute/bluesky-richtext-segmenter@3.0.2':
-    resolution: {integrity: sha512-LXsUuElLQ/gQe2g04SzgTeEbSwhcnmswioGdneve8e3vE+FU353EjuEVIsnA/H5rnGeLswLdrua7Io1twezynA==}
+  '@atcute/bluesky-richtext-segmenter@3.0.3':
+    resolution: {integrity: sha512-5lIHFDBaPfvs4zrR5FQOIfwlF2RY6AuT6nMExhzGtODmZSA2MvQvQ4L40cN+Pxpnm5SvRfPumTF8nihvYj1+uQ==}
 
-  '@atcute/bluesky@5.0.1':
-    resolution: {integrity: sha512-3vhzvGGDIsXYU8hZYwM19CQlN43P4Mal0cTsr4clPeRFjXOZi5STkPYA8lf6HRz4i+n/wWeRnIsann7QhHSdGg==}
+  '@atcute/bluesky@5.0.4':
+    resolution: {integrity: sha512-2bQLtsTFsIp0tBLgQBDX6X+azFSJQ1hkAbYhzGcO2l7DNRqFvUcg/Nex3Lp86hthS0uymzVhOCo7VaRVBGZwWA==}
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
@@ -470,14 +470,14 @@ packages:
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
-  '@atcute/lexicons@3.0.0':
-    resolution: {integrity: sha512-WhxLz99CiUcVJ+g8ZuJdn1V9Ji7pJE2PKMnP/bUbAjw9huwLcG8B44FRNj+dlY0LhN7J0H0fusUIYq7pX+iX1g==}
+  '@atcute/lexicons@3.0.2':
+    resolution: {integrity: sha512-1XVdGQOko3XlfbV51NhV54z08E3F2nY2HCdVFFWMrnRoa0P9jUvplV4RGciqdAVXbrrIYQIDdk+atoDjyDxWYg==}
 
-  '@atcute/uint8array@1.2.1':
-    resolution: {integrity: sha512-qsDY5lKIutT5FJeVOD3Au0OxqRJjEd5UKm4z7zM0kMQFX4vMKfBIEmBMDAEUpwZXlpxkvGhVZ1PEu67BG9o8cw==}
+  '@atcute/uint8array@1.2.2':
+    resolution: {integrity: sha512-7cHc1hdcTdaPjdgB5B2R3pNPjIBx3PFG/jMnba7ZT1LuWnpVrJ3J3dEHXi2teHQKe6KQp3fqd5ACV040Vhnwrg==}
 
-  '@atcute/util-text@1.3.4':
-    resolution: {integrity: sha512-u2UAM7iSM09sQaSG9jtxWFSPgB8boVj50/BoyMvYnhVgGBu+nXIuAcdDUQCsZA44YZgTPPhN/b86JX+jH7SPzQ==}
+  '@atcute/util-text@1.3.5':
+    resolution: {integrity: sha512-FomXB8I4MqWCOiQTzn3ITuuhwl+ZhZZOm14VJAevSAvnkswwlo0w1jHCrDCQpMRlEvuJ4y/LBikLxj8mdalABg==}
 
   '@babel/code-frame@7.27.1':
     resolution: {integrity: sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg==}
@@ -3716,42 +3716,42 @@ snapshots:
     dependencies:
       yaml: 2.9.1
 
-  '@atcute/atproto@5.0.0(@atcute/lexicons@3.0.0)':
+  '@atcute/atproto@5.0.1(@atcute/lexicons@3.0.2)':
     dependencies:
-      '@atcute/lexicons': 3.0.0
+      '@atcute/lexicons': 3.0.2
 
-  '@atcute/bluesky-richtext-segmenter@3.0.2': {}
+  '@atcute/bluesky-richtext-segmenter@3.0.3': {}
 
-  '@atcute/bluesky@5.0.1(@atcute/lexicons@3.0.0)':
+  '@atcute/bluesky@5.0.4(@atcute/lexicons@3.0.2)':
     dependencies:
-      '@atcute/atproto': 5.0.0(@atcute/lexicons@3.0.0)
-      '@atcute/lexicons': 3.0.0
+      '@atcute/atproto': 5.0.1(@atcute/lexicons@3.0.2)
+      '@atcute/lexicons': 3.0.2
 
-  '@atcute/client@6.0.0(@atcute/lexicons@3.0.0)(typescript@6.0.3)':
+  '@atcute/client@6.0.0(@atcute/lexicons@3.0.2)(typescript@6.0.3)':
     dependencies:
-      '@atcute/identity': 3.0.0(@atcute/lexicons@3.0.0)(typescript@6.0.3)
-      '@atcute/lexicons': 3.0.0
+      '@atcute/identity': 3.0.0(@atcute/lexicons@3.0.2)(typescript@6.0.3)
+      '@atcute/lexicons': 3.0.2
     transitivePeerDependencies:
       - typescript
 
-  '@atcute/identity@3.0.0(@atcute/lexicons@3.0.0)(typescript@6.0.3)':
+  '@atcute/identity@3.0.0(@atcute/lexicons@3.0.2)(typescript@6.0.3)':
     dependencies:
-      '@atcute/lexicons': 3.0.0
+      '@atcute/lexicons': 3.0.2
       valibot: 1.6.0(typescript@6.0.3)
     transitivePeerDependencies:
       - typescript
 
-  '@atcute/lexicons@3.0.0':
+  '@atcute/lexicons@3.0.2':
     dependencies:
-      '@atcute/uint8array': 1.2.1
-      '@atcute/util-text': 1.3.4
+      '@atcute/uint8array': 1.2.2
+      '@atcute/util-text': 1.3.5
       '@oomfware/eval': 0.1.0
       '@standard-schema/spec': 1.1.0
       esm-env: 1.2.2
 
-  '@atcute/uint8array@1.2.1': {}
+  '@atcute/uint8array@1.2.2': {}
 
-  '@atcute/util-text@1.3.4':
+  '@atcute/util-text@1.3.5':
     dependencies:
       unicode-segmenter: 0.17.3
 

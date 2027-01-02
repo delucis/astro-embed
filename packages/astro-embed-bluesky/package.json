@@ -30,10 +30,10 @@
   "author": "Matt Kane",
   "license": "MIT",
   "dependencies": {
-    "@atcute/atproto": "^5.0.0",
-    "@atcute/bluesky": "^5.0.1",
-    "@atcute/bluesky-richtext-segmenter": "^3.0.2",
+    "@atcute/atproto": "^5.0.1",
+    "@atcute/bluesky": "^5.0.4",
+    "@atcute/bluesky-richtext-segmenter": "^3.0.3",
     "@atcute/client": "^6.0.0",
-    "@atcute/lexicons": "^3.0.0"
+    "@atcute/lexicons": "^3.0.2"
   }
 }
